@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetCare - Contact Us</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background-color: #f8f9fa;
+}
+
+.contact-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* THEME */
+:root {
+    --violet: #6f42c1;
+    --violet-dark: #5936a2;
+}
+
+/* BUTTON */
+.btn-violet {
+    background-color: var(--violet);
+    color: white;
+    border: none;
+}
+.btn-violet:hover {
+    background-color: var(--violet-dark);
+}
+
+/* ALERT */
+.alert-violet {
+    background-color: var(--violet);
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--violet);">
+<div class="container">
+<a class="navbar-brand" href="index.html">PetCare</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="adopt.html">Adopt</a></li>
+<li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+<li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+<li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- TITLE -->
+<div class="container mt-4 text-center">
+<h2>Contact Us 📞</h2>
+<p>We would love to hear from you!</p>
+</div>
+
+<!-- CONTACT SECTION -->
+<div class="container mt-4 mb-4">
+<div class="row">
+
+<!-- CONTACT INFO -->
+<div class="col-md-5 mb-3">
+<div class="contact-box">
+<h4>Get in Touch</h4>
+<p><strong>📍 Address:</strong> Chennai, Tamil Nadu</p>
+<p><strong>📧 Email:</strong> support@petcare.com</p>
+<p><strong>📱 Phone:</strong> 9876543210</p>
+
+<div class="alert alert-violet mt-3">
+🐾 We usually respond within 24 hours.
+</div>
+</div>
+</div>
+
+<!-- CONTACT FORM -->
+<div class="col-md-7">
+<div class="contact-box">
+
+<form id="contactForm" class="needs-validation" novalidate>
+
+<div class="mb-3">
+<label class="form-label">Full Name</label>
+<input type="text" class="form-control" id="name" placeholder="Eg : ram" required>
+<div class="invalid-feedback">Enter your name.</div>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Email</label>
+<input type="email" class="form-control" id="email" placeholder="Eg : ram123@gmail.com" required>
+<div class="invalid-feedback">Enter valid email.</div>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Subject</label>
+<input type="text" class="form-control" id="subject" placeholder="Enter subject" required>
+<div class="invalid-feedback">Enter subject.</div>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Message</label>
+<textarea class="form-control" rows="3" id="message" placeholder="Enter your Message" required></textarea>
+<div class="invalid-feedback">Enter your message.</div>
+</div>
+
+<button class="btn btn-violet w-100" type="submit">Send Message</button>
+
+</form>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- SUCCESS MESSAGE -->
+<div class="container">
+<div id="successMsg" class="alert alert-violet text-center" style="display:none;">
+✅ Message sent successfully!
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- FIXED SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+        let form = this;
+
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        } else {
+            event.preventDefault();
+            document.getElementById("successMsg").style.display = "block";
+            form.reset();
+        }
+
+        form.classList.add("was-validated");
+
+    });
+
+});
+</script>
+
+</body>
+</html>

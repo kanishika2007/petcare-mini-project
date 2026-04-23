@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetCare - Register</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(to right, #f3e8ff, #f8f9fa);
+}
+
+/* THEME */
+:root {
+    --violet: #6f42c1;
+    --violet-dark: #5936a2;
+}
+
+/* FORM CARD */
+.form-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.card {
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* BUTTON (FIXED) */
+.btn-violet {
+    background-color: var(--violet);
+    color: white;
+    border-radius: 25px;
+    padding: 10px;
+    border: none;
+}
+.btn-violet:hover {
+    background-color: var(--violet-dark);
+}
+
+/* INPUT FOCUS */
+.form-control:focus {
+    border-color: var(--violet);
+    box-shadow: 0 0 5px rgba(111,66,193,0.5);
+}
+
+/* CHECKBOX */
+.form-check-input:checked {
+    background-color: var(--violet);
+    border-color: var(--violet);
+}
+
+/* TITLE */
+h2 {
+    font-weight: bold;
+}
+
+/* SUCCESS ALERT */
+.alert-success {
+    background-color: var(--violet);
+    color: white;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR (UNCHANGED) -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--violet);">
+<div class="container">
+<a class="navbar-brand" href="index.html">PetCare</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="adopt.html">Adopt</a></li>
+<li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+<li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+<li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- TITLE -->
+<div class="container mt-4 text-center">
+    <h2>🐾 Create Your Account</h2>
+    <p class="text-muted">Join PetCare and find your perfect companion</p>
+</div>
+
+<!-- FORM -->
+<div class="container mt-4 mb-5 form-container">
+    <div class="card">
+        <form id="registerForm" novalidate>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter your Name" required>
+                    <div class="invalid-feedback">Enter your name.</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter your Email ID" required>
+                    <div class="invalid-feedback">Enter a valid email.</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="text" class="form-control" id="phone" placeholder="Enter your mobile number" required>
+                    <div class="invalid-feedback">Enter valid 10-digit number.</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" placeholder="Enter Your Username" required>
+                    <div class="invalid-feedback">Enter username.</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Enter Your Password" required>
+                    <div class="invalid-feedback">Min 6 characters required.</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your Password" required>
+                    <div class="invalid-feedback">Passwords must match.</div>
+                </div>
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="terms" required>
+                <label class="form-check-label">I agree to terms</label>
+                <div class="invalid-feedback">You must agree.</div>
+            </div>
+
+            <!-- FIXED BUTTON -->
+            <button class="btn btn-violet w-100" type="submit">Register</button>
+
+        </form>
+    </div>
+</div>
+
+<!-- SUCCESS MESSAGE -->
+<div class="container text-center">
+    <div id="successMsg" class="alert alert-success d-none">
+        ✅ Registration successful!
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const form = document.getElementById("registerForm");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let isValid = true;
+
+    let name = document.getElementById("name");
+    let email = document.getElementById("email");
+    let phone = document.getElementById("phone");
+    let username = document.getElementById("username");
+    let password = document.getElementById("password");
+    let confirmPassword = document.getElementById("confirmPassword");
+    let terms = document.getElementById("terms");
+
+    document.querySelectorAll(".form-control").forEach(el => el.classList.remove("is-invalid"));
+
+    if (name.value.trim() === "") { name.classList.add("is-invalid"); isValid = false; }
+    if (!email.value.includes("@")) { email.classList.add("is-invalid"); isValid = false; }
+    if (!/^[0-9]{10}$/.test(phone.value)) { phone.classList.add("is-invalid"); isValid = false; }
+    if (username.value.length < 3) { username.classList.add("is-invalid"); isValid = false; }
+    if (password.value.length < 6) { password.classList.add("is-invalid"); isValid = false; }
+    if (password.value !== confirmPassword.value) { confirmPassword.classList.add("is-invalid"); isValid = false; }
+    if (!terms.checked) { terms.classList.add("is-invalid"); isValid = false; }
+
+    if (isValid) {
+        document.getElementById("successMsg").classList.remove("d-none");
+        form.reset();
+    }
+});
+</script>
+
+</body>
+</html>
